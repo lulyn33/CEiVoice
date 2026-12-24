@@ -1,4 +1,8 @@
+import 'dotenv/config';
 import { Ollama } from 'ollama';
+
+const OLLAMA_HOST = process.env.OLLAMA_HOST || 'http://localhost:11434';
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'llama3.2';
 
 export const createDraftTicketAI = async (issue, scopeList, assigneesList) => {
     const prompt = `
@@ -57,11 +61,11 @@ User Request Message:
 ${issue}
 `;
 
-    const ollama = new Ollama({ host: 'http://localhost:11434' });
+    const ollama = new Ollama({ host: OLLAMA_HOST });
 
     console.time("ollama")
     const response = await ollama.generate({
-        model: "llama3.2",
+        model: OLLAMA_MODEL,
         prompt,
         format: "json",
         options: {
@@ -146,10 +150,10 @@ ${ticketList}
     // const suggestedassignees = await User.find({ role: "assignee" }, 'name');
     // const assigneesList = assignees.map(assignee => `(${assignee.name}, ${assignee.role})`).join(', ');
 
-    const ollama = new Ollama({ host: 'http://localhost:11434' });
+    const ollama = new Ollama({ host: OLLAMA_HOST });
 
     const response = await ollama.generate({
-        model: "llama3.2",
+        model: OLLAMA_MODEL,
         prompt,
         format: "json",
         options: {
@@ -161,4 +165,4 @@ ${ticketList}
 
     return parsed;
 };
-
+

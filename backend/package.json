@@ -24,7 +24,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.1.0",
     "mongoose": "^9.2.1",
-    "nodemailer": "^8.0.1",
+    "nodemailer": "^11.1.0",
     "ollama": "^0.6.3",
     "recharts": "^3.8.0",
     "util": "^0.12.5"
