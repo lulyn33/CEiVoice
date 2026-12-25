@@ -19,6 +19,7 @@ export default function SubmitReq() {
 
   const handleSubmit = async (e) => {
     e?.preventDefault();
+    if (loading) return;
     setError("");
 
     if (!issue.trim()) {
@@ -78,6 +79,11 @@ export default function SubmitReq() {
               </Button>
             </div>
           </Card>
+          {loading && (
+            <p role="status" className="mt-4 text-sm text-ink-600">
+              The AI is writing your ticket. This can take a minute or two, so please keep this page open.
+            </p>
+          )}
           {error && <Alert className="mt-4">{error}</Alert>}
         </form>
 
