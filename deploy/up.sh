@@ -37,9 +37,10 @@ start_ollama() {
 
 if [[ ${1:-} == speed ]]; then
   start_ollama "$chat_model"
-  echo "Asking $chat_model to draft a ticket..."
+  echo "Asking $chat_model to draft a ticket. This can take a few minutes..."
+  # Without /dev/null, ollama waits for the terminal's input to end before it starts.
   docker compose exec -T ollama ollama run --verbose --format json "$chat_model" \
-    "Turn this support request into JSON with title, summary, category, resolution_path (1-3 steps) and suggested_assignee: The Wi-Fi on the 3rd floor of the engineering building keeps dropping every few minutes since Monday, on both my laptop and my phone. I have an online exam on Friday and need it fixed before then."
+    "Turn this support request into JSON with title, summary, category, resolution_path (1-3 steps) and suggested_assignee: The Wi-Fi on the 3rd floor of the engineering building keeps dropping every few minutes since Monday, on both my laptop and my phone. I have an online exam on Friday and need it fixed before then." </dev/null
   exit 0
 fi
 
